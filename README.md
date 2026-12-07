@@ -1,19 +1,37 @@
 # GeoTech Account Takeover Investigation (Data Analyst Intern Take-Home)
 
 ## Project Structure
-```
+```text
 geotech-fraud-case/
 ├── data/
-│   ├── customers.csv           # Bảng hồ sơ 3 khách hàng gốc (Thao, Minh, Lan)
-│   ├── transactions.csv      # Bảng 21 giao dịch tháng 09/2020 (GMT+7)
-│   └── data_dictionary.docx  # Tài liệu đặc tả schema, validation rules & giả định
+│   ├── customers.csv           # Baseline customer profiles (Thao, Minh, Lan)
+│   ├── transactions.csv        # September 2020 transaction logs (normalized to GMT+7)
+│   └── data_dictionary.docx  # Schema specifications, validation rules & assumptions
 ├── src/
-│   ├── part1_analysis.ipynb     # Script Python kiểm tra lỗi dữ liệu, tính khoảng cách & vận tốc
-│   ├── part1_queries.sql     # Câu truy vấn SQLite tìm thiết bị dùng chung giữa các khách hàng
-│   └── part2_signals.ipynb      # Hàm Python cài đặt tín hiệu phát hiện gian lận mới
+│   ├── part1_analysis.ipynb    # Data quality checks, Haversine kinematics & SQLite link query
+│   └── part2_signals.ipynb     # Rule precision/recall evaluation & new ATO detection signal
 ├── tests/
-│   └── test_data_quality.py  # Unit tests kiểm định chất lượng dữ liệu
+│   └── test_data_quality.py    # Automated unit tests executing directly against part1_analysis.ipynb
 ├── report/
-│   └── writeup.md            # Báo cáo tổng hợp Parts 1–3 & sơ đồ luồng AI Agent (nộp GitHub)
-├── requirements.txt          # Các thư viện phụ thuộc (pandas, pytest)
-└── README.md                 # Hướng dẫn cài đặt, chạy code và cấu trúc repo
+│   └── Report.pdf              # Final 3-page investigation report, AI agent design & verdict appendix
+├── requirements.txt            # Required Python packages (pandas, numpy, pytest, jupyter)
+└── README.md                   # Setup and execution instructions
+```
+
+## Setup & Execution
+
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Run Analysis Notebooks (Parts 1 & 2):**
+   Open `src/part1_analysis.ipynb` and `src/part2_signals.ipynb` in VS Code or Jupyter and execute all cells sequentially:
+   ```bash
+   jupyter notebook src/
+   ```
+
+3. **Run Data-Quality Unit Tests:**
+   ```bash
+   pytest -v
+   ```
