@@ -1,3 +1,7 @@
+# GeoTech Account Takeover Investigation (Data Analyst Intern Take-Home)
+
+## Project Structure
+```
 geotech-fraud-case/
 ├── data/
 │   ├── customers.csv           # Bảng hồ sơ 3 khách hàng gốc (Thao, Minh, Lan)
