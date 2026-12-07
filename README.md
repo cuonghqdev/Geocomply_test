@@ -1,26 +1,15 @@
-# GeoTech Account Takeover Investigation (Data Analyst Intern Take-Home)
-
-## Project Structure
-```
 geotech-fraud-case/
 ├── data/
-│   ├── customers.csv        # Customer baseline profiles
-│   └── transactions.csv     # September 2020 transaction logs (GMT+7)
+│   ├── customers.csv           # Bảng hồ sơ 3 khách hàng gốc (Thao, Minh, Lan)
+│   ├── transactions.csv      # Bảng 21 giao dịch tháng 09/2020 (GMT+7)
+│   └── data_dictionary.docx  # Tài liệu đặc tả schema, validation rules & giả định
 ├── src/
-│   ├── part1_analysis.py    # Data quality validation, Haversine distance & implied speed
-│   ├── part1_queries.sql    # DuckDB / SQLite queries for shared device & IP links
-│   └── part2_signals.py     # New detection signal implementation
+│   ├── part1_analysis.py     # Script Python kiểm tra lỗi dữ liệu, tính khoảng cách & vận tốc
+│   ├── part1_queries.sql     # Câu truy vấn SQLite tìm thiết bị dùng chung giữa các khách hàng
+│   └── part2_signals.py      # Hàm Python cài đặt tín hiệu phát hiện gian lận mới
 ├── tests/
-│   └── test_data_quality.py # Unit tests for invalid coordinates, IPs, and speed edge cases
+│   └── test_data_quality.py  # Unit tests kiểm định chất lượng dữ liệu
 ├── report/
-│   └── writeup.md           # Full answers, methodology, and AI agent flow diagram
-├── requirements.txt
-└── README.md
-```
-
-## Setup & Execution
-```bash
-pip install -r requirements.txt
-python src/part1_analysis.py
-pytest tests/
-```
+│   └── writeup.md            # Báo cáo tổng hợp Parts 1–3 & sơ đồ luồng AI Agent (nộp GitHub)
+├── requirements.txt          # Các thư viện phụ thuộc (pandas, pytest)
+└── README.md                 # Hướng dẫn cài đặt, chạy code và cấu trúc repo
