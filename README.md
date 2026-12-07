@@ -8,9 +8,9 @@ geotech-fraud-case/
 │   ├── transactions.csv      # Bảng 21 giao dịch tháng 09/2020 (GMT+7)
 │   └── data_dictionary.docx  # Tài liệu đặc tả schema, validation rules & giả định
 ├── src/
-│   ├── part1_analysis.py     # Script Python kiểm tra lỗi dữ liệu, tính khoảng cách & vận tốc
+│   ├── part1_analysis.ipynb     # Script Python kiểm tra lỗi dữ liệu, tính khoảng cách & vận tốc
 │   ├── part1_queries.sql     # Câu truy vấn SQLite tìm thiết bị dùng chung giữa các khách hàng
-│   └── part2_signals.py      # Hàm Python cài đặt tín hiệu phát hiện gian lận mới
+│   └── part2_signals.ipynb      # Hàm Python cài đặt tín hiệu phát hiện gian lận mới
 ├── tests/
 │   └── test_data_quality.py  # Unit tests kiểm định chất lượng dữ liệu
 ├── report/
